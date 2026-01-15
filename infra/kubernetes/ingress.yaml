@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: markov-agent-ingress
+  namespace: markov-agent
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: markov-agent.local
+    http:
+      paths:
+      - path: /api/events
+        pathType: Prefix
+        backend:
+          service:
+            name: event-ingestion-service
+            port:
+              number: 80
+      - path: /api/recommendations
+        pathType: Prefix
+        backend:
+          service:
+            name: recommendation-service
+            port:
+              number: 80
+      - path: /rabbitmq
+        pathType: Prefix
+        backend:
+          service:
+            name: rabbitmq-service
+            port:
+              number: 15672

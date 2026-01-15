@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: markov-agent
+
+resources:
+  - namespace.yaml
+  - redis-deployment.yaml
+  - rabbitmq-deployment.yaml
+  - event-ingestion-service-deployment.yaml
+  - markov-processor-service-deployment.yaml
+  - recommendation-service-deployment.yaml
+  - ingress.yaml
+
+commonLabels:
+  project: markov-agent
+  version: v1.0.0
+
+images:
+  - name: event-ingestion-service
+    newTag: latest
+  - name: markov-processor-service
+    newTag: latest
+  - name: recommendation-service
+    newTag: latest

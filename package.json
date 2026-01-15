@@ -1,0 +1,39 @@
+{
+  "name": "markov-agent-microservices",
+  "version": "1.0.0",
+  "description": "Sistema de recomendações baseado em cadeias de Markov - Microserviços",
+  "private": true,
+  "scripts": {
+    "test": "node test-simple.js",
+    "test:local": "node test-local.js",
+    "start:services": "node start-services.js",
+    "mock:services": "node mock-services.js",
+    "build:services": "npm run build:event-ingestion && npm run build:markov-processor && npm run build:recommendation",
+    "build:event-ingestion": "cd apps/event-ingestion-service && npm install && npm run build",
+    "build:markov-processor": "cd apps/markov-processor-service && npm install && npm run build",
+    "build:recommendation": "cd apps/recommendation-service && npm install && npm run build",
+    "python:install": "cd apps/markov-agent && pip install -r requirements.txt",
+    "docker:up": "docker-compose -f infra/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f infra/docker-compose.yml down",
+    "docker:build": "docker-compose -f infra/docker-compose.yml build",
+    "k8s:apply": "kubectl apply -k infra/kubernetes/",
+    "k8s:delete": "kubectl delete -k infra/kubernetes/"
+  },
+  "keywords": [
+    "markov",
+    "recommendation",
+    "microservices",
+    "redis",
+    "rabbitmq",
+    "typescript",
+    "nestjs",
+    "python",
+    "docker",
+    "kubernetes"
+  ],
+  "author": "Markov Agent Team",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1"
+  }
+}
